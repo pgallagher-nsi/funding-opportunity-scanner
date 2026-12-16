@@ -1,0 +1,100 @@
+# Organisation settings for the funding opportunity scanner.
+# Copy this file to settings.toml (same folder) and replace the example values.
+# settings.toml is listed in .gitignore, so your settings stay on your computer.
+#
+# Text goes in quotes; write folder paths with forward slashes (/). Lists go in square brackets: ["one", "two"]. Lines starting with # are notes.
+# A misspelt setting name stops the scan with a message instead of being ignored.
+# Secrets and SharePoint ids do not belong here; they go in .env.
+
+[organisation]
+name = "Example Organisation"                 # used in the email
+capabilities_path = "capabilities.docx"       # a Word file describing what you do, in this folder or as "C:/folder/file.docx"
+user_agent = "FundingOpportunityScanner"      # how the scanner names itself to the World Bank and UNDP sites
+email_intro = ""                              # optional sentence for the top of the email
+
+[schedule]
+# No scan runs at weekends. The next run picks up what was posted meanwhile (up to 7 days back).
+holidays = "none"                             # "none" or "us-federal"
+skip_dates = []                               # other days without a scan, e.g. [2027-04-02, 2027-12-24]
+
+[sources]
+# live  = fetched, scored, written to SharePoint and emailed
+# trial = fetched and scored, never published, so you can judge the source first
+# off   = not fetched
+reliefweb = "live"                            # needs RELIEFWEB_APPNAME in .env
+grantsgov = "live"
+worldbank = "trial"
+undp = "off"                                  # check UNDP's terms of use before setting this to live
+samgov = "off"                                # needs SAM_API_KEY in .env
+
+[geography]
+# filter = false scores every listing. filter = true leaves out listings that are clearly outside
+# the countries below; fill in both countries and iso3 first.
+filter = false
+label = "the focus area"                      # how the emails and messages name it, e.g. "South Asia"
+# Every spelling a source might use, including other languages.
+countries = ["Exampleland", "Samplestan"]
+iso3 = ["XXA", "XXB"]                         # three-letter ISO codes of the same countries
+# Words that mark a region name as in focus, e.g. ["south asia"].
+region_words = []
+# Phrases that contain one of the names or words above but mean somewhere else,
+# e.g. ["New Mexico"] if Mexico is a focus country.
+ignore_phrases = []
+# Never dropped, even when they are the only country on a listing.
+always_keep = ["World"]
+# Embassy codes on Grants.gov that differ from the ISO code (the letters after "DOS-").
+extra_embassy_codes = []
+# Country names for SAM.gov notices that give only a code, e.g. { XXA = "Exampleland" }.
+country_names = {}
+
+# Top-tier rules: listings you always want rated Strong fit. Add one [[rules]] block per rule, or
+# delete the example to have none. Claude applies each rule from its fires_when description. The
+# other fields let the code prove a rule without Claude, and all of them are optional.
+[[rules]]
+name = "Priority country"
+fires_when = "The work is implemented in Exampleland, wholly or partly. Not when Exampleland is only mentioned in passing."
+agency_codes = ["DOS-XXX"]                    # Grants.gov agency codes that prove the rule; "DOS-*" matches all that start so
+countries = ["Exampleland"]                   # country-field values that prove the rule
+wording = []                                  # words that prove the rule wherever they appear
+hint_wording = ["exampleland"]                # words that raise a warning if the rule does not fire
+# A listing with a hint is also never left out by the geography filter.
+# wording and hint_wording ignore case, match inside longer words, and accept Python regular expressions.
+
+[reliefweb]
+job_types = ["consultancy", "tender"]
+
+[grantsgov]
+# Agencies to include. "DOS-*" means every State Department bureau and embassy.
+agency_codes = ["DOS", "DOS-*"]
+# Full department names, by the first part of the agency code.
+departments = { DOS = "U.S. Department of State" }
+
+[undp]
+# Feed code: "rss" for every notice, or a region or country from
+# https://procurement-notices.undp.org/proc_notices_rss_feed.cfm (the file name without .xml).
+feed = "rss"
+
+[samgov]
+# A notice is kept when its service code is listed below (or it gives none) AND it is performed in a focus
+# country, comes from one of these departments or offices, or has a focus country in its title. With the
+# geography filter on, notices performed outside both the United States and the focus countries are not kept.
+departments = ["STATE, DEPARTMENT OF", "AGENCY FOR INTERNATIONAL DEVELOPMENT"]
+offices = []
+# First letters of the product and service codes to keep: A research, B studies, F natural resources,
+# G social services, Q medical, R professional and management support, U education and training.
+service_codes = "ABFGQRU"
+
+[scoring]
+# Extra flags Claude may use for the language of a listing, e.g. ["Spanish-language"].
+# Describe when to use each one in rubric.md.
+language_flags = []
+# Other names for donors you often see, one list per donor, used when checking that a donor Claude
+# names is in the listing, e.g. [["Example Foundation", "EF", "Fondation Exemple"]].
+extra_donor_names = []
+
+[evaluation]
+# Only used by "scan.py goldset" to pick a varied sample for labelling. Never used for scoring.
+strong_countries = ["Exampleland"]            # countries where you have most experience
+other_countries = ["Samplestan"]              # countries where you could work
+edge_countries = []                           # countries whose listings are usually hard calls
+sector_words = ["health", "water", "training", "evaluat", "survey"]   # parts of words are fine

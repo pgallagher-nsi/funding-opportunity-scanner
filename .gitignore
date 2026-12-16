@@ -1,0 +1,30 @@
+# Secrets (Notepad may save .env as .env.txt)
+.env*
+!.env.example
+
+# Your own settings and rubric (copied from the .example files)
+settings.toml
+rubric.md
+
+# State, run folders and evaluation data
+state.json
+trial_state.json
+runs/
+logs/
+eval/
+
+# Outputs and working files
+outputs/
+output/
+*.xlsx
+*.docx
+*.pdf
+*.skill
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db

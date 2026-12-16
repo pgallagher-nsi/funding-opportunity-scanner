@@ -1,0 +1,73 @@
+# Settings for an invented organisation, used only by the tests.
+[organisation]
+name = "Test Org"
+
+[schedule]
+holidays = "us-federal"
+skip_dates = [2027-04-02]
+
+[sources]
+reliefweb = "live"
+grantsgov = "live"
+worldbank = "trial"
+undp = "trial"
+samgov = "trial"
+
+[geography]
+filter = true
+label = "Latin America"
+countries = [
+    "Argentina", "Bolivia", "Bolivia (Plurinational State of)", "Brazil", "Brasil", "Chile", "Colombia",
+    "Costa Rica", "Dominican Republic", "República Dominicana", "Ecuador", "El Salvador", "Guatemala", "Haiti",
+    "Haïti", "Honduras", "Mexico", "México", "Panama", "Panamá", "Paraguay", "Peru", "Perú", "Uruguay",
+]
+iso3 = ["ARG", "BOL", "BRA", "CHL", "COL", "CRI", "DOM", "ECU", "SLV", "GTM", "HTI", "HND", "MEX", "PAN", "PRY",
+        "PER", "URY"]
+region_words = ["america"]
+ignore_phrases = ["New Mexico", "North America"]
+always_keep = ["United States of America", "United States", "World"]
+extra_embassy_codes = ["HDS"]
+country_names = { PER = "Peru" }
+
+[[rules]]
+name = "Community libraries"
+fires_when = "The opportunity is about community libraries."
+hint_wording = ['community[\s-]*librar(y|ies)', 'bibliotecas? comunitarias?']
+
+[[rules]]
+name = "Arts agency"
+fires_when = "The issuing agency is the National Endowment for the Arts."
+agency_codes = ["NEA"]
+
+[[rules]]
+name = "Example Fund mentioned"
+fires_when = "The Example Library Fund appears anywhere in the listing."
+wording = ['example[ -]library']
+
+[[rules]]
+name = "Peru"
+fires_when = "The work is implemented in Peru, wholly or partly."
+agency_codes = ["DOS-PER"]
+countries = ["Peru"]
+hint_wording = ['\bper[uú]\b']
+
+[grantsgov]
+agency_codes = ["DOS", "DOS-*", "NEA"]
+departments = { DOS = "U.S. Department of State", NEA = "National Endowment for the Arts" }
+
+[undp]
+feed = "RLA"
+
+[samgov]
+departments = ["STATE, DEPARTMENT OF"]
+offices = ["OFFICE OF LIBRARY SERVICES"]
+
+[scoring]
+language_flags = ["Spanish-language"]
+extra_donor_names = [["Example Library Fund", "ELF", "Fondo Ejemplo de Bibliotecas"]]
+
+[evaluation]
+strong_countries = ["Peru", "Bolivia"]
+other_countries = ["Ecuador", "Guatemala"]
+edge_countries = ["united states"]
+sector_words = ["evaluat", "survey", "library", "education"]

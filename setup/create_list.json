@@ -1,0 +1,26 @@
+{
+  "displayName": "Funding Opportunities",
+  "description": "Daily funding opportunity scan: one item per listing, tiered by Claude against your capabilities statement. Comment, assign an owner and set pursuit status here.",
+  "list": { "template": "genericList" },
+  "columns": [
+    { "name": "Tier", "choice": { "choices": ["Strong fit", "Possible fit", "Low relevance"], "displayAs": "dropDownMenu" } },
+    { "name": "Rationale", "text": { "allowMultipleLines": true, "linesForEditing": 3 } },
+    { "name": "PursuitStatus", "displayName": "Pursuit status", "choice": { "choices": ["New", "Reviewing", "Pursuing", "Not pursuing", "Submitted"], "displayAs": "dropDownMenu" }, "defaultValue": { "value": "New" } },
+    { "name": "Owner", "personOrGroup": { "allowMultipleSelection": false, "chooseFromType": "peopleOnly" } },
+    { "name": "Deadline", "dateTime": { "format": "dateOnly" } },
+    { "name": "DeadlineNote", "displayName": "Deadline note", "text": {} },
+    { "name": "Donor", "text": {} },
+    { "name": "IssuingOrg", "displayName": "Contracting organisation", "text": {} },
+    { "name": "Countries", "text": {} },
+    { "name": "MaxFunding", "displayName": "Max funding", "text": {} },
+    { "name": "RulesFired", "displayName": "Rule fired", "text": {} },
+    { "name": "Flags", "text": {} },
+    { "name": "Source", "choice": { "choices": ["ReliefWeb consultancy", "ReliefWeb tender", "Grants.gov", "World Bank", "UNDP", "SAM.gov"], "displayAs": "dropDownMenu" } },
+    { "name": "SourceLink", "displayName": "Source link", "text": {} },
+    { "name": "SourceKey", "displayName": "Source key", "text": {}, "indexed": true, "enforceUniqueValues": true },
+    { "name": "FirstSeen", "displayName": "First seen", "dateTime": { "format": "dateOnly" } },
+    { "name": "LastUpdated", "displayName": "Last updated", "dateTime": { "format": "dateOnly" } },
+    { "name": "ScanDate", "displayName": "Scan date", "dateTime": { "format": "dateOnly" } },
+    { "name": "HumanTier", "displayName": "Human tier", "choice": { "choices": ["Strong fit", "Possible fit", "Low relevance"], "displayAs": "dropDownMenu" } }
+  ]
+}

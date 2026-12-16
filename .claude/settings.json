@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(py scan.py fetch)",
+      "Bash(py scan.py validate)",
+      "Bash(py scan.py publish)",
+      "Bash(py scan.py alert:*)",
+      "PowerShell(py scan.py fetch)",
+      "PowerShell(py scan.py validate)",
+      "PowerShell(py scan.py publish)",
+      "PowerShell(py scan.py alert:*)",
+      "Bash(py scan.py trial-fetch)",
+      "Bash(py scan.py trial-validate)",
+      "PowerShell(py scan.py trial-fetch)",
+      "PowerShell(py scan.py trial-validate)",
+      "Read(rubric.md)",
+      "Read(runs/**)",
+      "Write(runs/**)",
+      "Edit(runs/**)"
+    ],
+    "deny": [
+      "Read(.env)",
+      "Read(**/.env)",
+      "Edit(.env)",
+      "Write(.env)"
+    ]
+  }
+}
